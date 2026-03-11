@@ -7,39 +7,35 @@ app.use(express.json());
 
 // 1. feladat
 app.get("/rengesek/telepulesek/:varmegye", (req, res) => {
-    const results = db.getTelepulesekByVarmegye(req.params.varmegye);
-    res.status(200).json(results.map(r => r.nev));
+  const results = db.getTelepulesekByVarmegye(req.params.varmegye);
+  res.status(200).json(results.map((r) => r.nev));
 });
 
 // 2. feladat
 app.get("/rengesek/varmegye/statisztika", (req, res) => {
-    const results = db.getVarmegyeStatisztika();
-    res.status(200).json(results);
+  const results = db.getVarmegyeStatisztika();
+  res.status(200).json(results);
 });
 
 // 3. feladat
 app.get("/rengesek/intenzitas", (req, res) => {
-    const results = db.getIntenzivEvek();
-    res.status(200).json(results);
+  const results = db.getIntenzivEvek();
+  res.status(200).json(results);
 });
 
 // 4. feladat
 app.post("/rengesek/uj", (req, res) => {
-    const { datum, ido, telepules, varmegye, magnitudo, intenzitas } = req.body;
-    
-    if (!datum || !ido || !telepules || !varmegye || !magnitudo || !intenzitas) {
-        return res.status(400).json({ message: "Hiányzó adatok." });
-    }
+  const { datum, ido, telepules, varmegye, magnitudo, intenzitas } = req.body;
 
-    try {
-        const newId = db.saveRenges(req.body);
-        res.status(201).json({
-            message: "Földrengés sikeresen rögzítve",
-            id: newId
-        });
-    } catch (error) {
-        res.status(500).json({ message: "Szerver hiba történt." });
-    }
+  if (!datum || !ido || !telepules || !varmegye || !magnitudo || !intenzitas) {
+    return res.status(400).json({ message: "Hiányzó adatok." });
+  }
+
+  const newId = db.saveRenges(req.body);
+  res.status(201).json({
+    message: "Földrengés sikeresen rögzítve",
+    id: newId,
+  });
 });
 
 app.listen(PORT, () => console.log(`Server runs on port ${PORT}`));

@@ -1,16 +1,40 @@
 import Database from "better-sqlite3";
-const db = new Database("./data/database.db");
 
-// 1. feladat: Adott vármegye települései ábécérendben
-export const getTelepulesekByVarmegye = (varmegye) => {
-  return db
+const db = new Database("./data/renges.sqlite");
+
+db.prepare(
+  `
+    CREATE TABLE IF NOT EXISTS telepules (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        nev TEXT,
+        varmegye TEXT
+    )
+`,
+).run();
+
+db.prepare(
+  `
+    CREATE TABLE IF NOT EXISTS naplo (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        datum TEXT,
+        ido TEXT,
+        telepid INTEGER,
+        magnitudo REAL,
+        intenzitas REAL,
+        FOREIGN KEY (telepid) REFERENCES telepules(id)
+    )
+`,
+).run();
+
+// 1. feladat
+export const getTelepulesekByVarmegye = (varmegye) =>
+  db
     .prepare("SELECT nev FROM telepules WHERE varmegye = ? ORDER BY nev ASC")
     .all(varmegye);
-};
 
-// 2. feladat: Vármegyei statisztika (rengések száma szerint csökkenő)
-export const getVarmegyeStatisztika = () => {
-  return db
+// 2. feladat
+export const getVarmegyeStatisztika = () =>
+  db
     .prepare(
       `
         SELECT t.varmegye, COUNT(n.id) as darab 
@@ -21,11 +45,10 @@ export const getVarmegyeStatisztika = () => {
     `,
     )
     .all();
-};
 
-// 3. feladat: A 3 év, amikor a legtöbb 3.0-nál nagyobb intenzitású rengés volt
-export const getIntenzivEvek = () => {
-  return db
+// 3. feladat
+export const getIntenzivEvek = () =>
+  db
     .prepare(
       `
         SELECT SUBSTR(datum, 1, 4) as ev, COUNT(*) as darab
@@ -37,9 +60,8 @@ export const getIntenzivEvek = () => {
     `,
     )
     .all();
-};
 
-// 4. feladat: Új rengés rögzítése (település ellenőrzéssel)
+// 4. feladat
 export const saveRenges = (adat) => {
   const { datum, ido, telepules, varmegye, magnitudo, intenzitas } = adat;
 
