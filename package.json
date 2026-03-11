@@ -1,0 +1,27 @@
+{
+  "name": "foldrengesek",
+  "version": "1.0.0",
+  "description": "",
+  "main": "app.js",
+  "type": "module",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KabokAkos/foldrengesek.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/KabokAkos/foldrengesek/issues"
+  },
+  "homepage": "https://github.com/KabokAkos/foldrengesek#readme",
+  "dependencies": {
+    "better-sqlite3": "^12.6.2",
+    "express": "^5.2.1",
+    "nodemon": "^3.1.14"
+  }
+}
